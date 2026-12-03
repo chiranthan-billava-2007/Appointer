@@ -187,6 +187,14 @@ export const api = {
     return parseResponse(res, "Failed to cancel appointment");
   },
 
+  deleteUser: async (id) => {
+    const res = await fetch(`${API_BASE}/admin/users/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+    return parseResponse(res, "Failed to delete user");
+  },
+
   rescheduleAppointment: async (id, appointmentTime) => {
     const res = await fetch(`${API_BASE}/appointments/${id}/reschedule`, {
       method: "PATCH",

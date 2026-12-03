@@ -11,6 +11,7 @@ import authRoutes from "./routes/authRoutes.js";
 import doctorRoutes from "./routes/doctorRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
 import assistantRoutes from "./routes/assistantRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 import { attachSocketServer } from "./realtime/socketServer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -95,6 +96,7 @@ app.use("/api/doctors", doctorRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/assistant", assistantRoutes);
 app.use("/api/appointments/assistant", assistantRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Root welcome endpoint
 app.get("/", (req, res) => {
